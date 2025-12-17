@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Activity Tracker</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../css/Global.css">
+
+    <!-- Font Awesome (REQUIRED for icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">Activity Tracker</div>
+        <ul class="sidebar-nav">
+            <li><a href="Tracker.html"><i class="fas fa-clock nav-icon"></i> Tracking</a></li>
+            <li><a href="Goals.html"><i class="fas fa-bullseye nav-icon"></i> Goals</a></li>
+            <li><a href="Dashboard.html" class="active"><i class="fas fa-chart-line nav-icon"></i> Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- App Container -->
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="menu-icon" id="burger-icon">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="app-title">Dashboard</div>
+        </header>
+
+        <!-- Dashboard View -->
+        <main class="main-content" id="dashboard-view">
+
+            <!-- Summary Card -->
+            <div class="summary-card" id="summary-card">
+                <!-- JS injects content here -->
+            </div>
+
+            <!-- Chart Placeholder -->
+            <div class="chart-placeholder">
+                Weekly Activity Breakdown (Chart Placeholder)
+            </div>
+
+            <!-- Insights Grid -->
+            <div class="insights-grid" id="insights-grid">
+                <!-- JS injects insight cards here -->
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Script -->
+    <script src="../script/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+/* Define CSS Variables for colors */
+:root {
+    --primary-blue: #007bff;
+    --secondary-green: #28a745;
+    --background-light: #f0f4f8;
+    --text-dark: #333;
+    --text-muted: #666;
+    --card-bg: #fff;
+    --border-light: #e0e0e0;
+    --shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* --- Base Reset & Layout --- */
+body { font-family: sans-serif; background-color: var(--background-light); margin: 0; padding: 0; color: var(--text-dark); }
+body.no-scroll { overflow: hidden; }
+.app-container { max-width: 1200px; margin: 0 auto; background-color: var(--card-bg); min-height: 100vh; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+.main-content { padding: 5px 20px 20px 70px; }
+h1, h2, h3, p { margin-bottom: 20px; color: var(--text-dark); }
+p { color: var(--text-muted); }
+
+/* --- Header Styling --- */
+.header { background-color: var(--primary-blue); color: white; padding: 15px; display: flex; align-items: center;}
+.app-title { font-size: 18px; font-weight: bold; margin-left: 20px; }
+.tabs { display: none; /* Replaced by sidebar */ }
+
+/* --- Sidebar Navigation Styles --- */
+.sidebar { position: fixed; top: 0; left: -250px; width: 250px; height: 100vh; background-color: var(--card-bg); box-shadow: 2px 0 5px rgba(0,0,0,0.2); transition: left 0.3s ease; z-index: 1000; }
+.sidebar.open { left: 0; }
+.sidebar-header { padding: 15px 20px; border-bottom: 1px solid var(--border-light); color: var(--primary-blue); font-weight: bold; }
+.sidebar-nav { list-style: none; padding: 0; margin: 0; }
+.sidebar-nav li a { display: flex; align-items: center; padding: 15px 20px; text-decoration: none; color: var(--text-dark); transition: background-color 0.2s; }
+.sidebar-nav li a:hover, .sidebar-nav li a.active { background-color: var(--background-light); color: var(--primary-blue); }
+.nav-icon { margin-right: 15px; width: 20px; text-align: center; }
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); display: none; z-index: 999; cursor: pointer; }
+.overlay.visible { display: block; }
+
+/* --- Card Base Styles & Tracking Layout (Horizontal Scrolling) --- */
+.activity-grid, .goals-grid, .insights-grid { display: grid; gap: 20px; margin-bottom: 30px; }
+.activity-grid {
+    display: flex; gap: 20px; overflow-x: auto; white-space: nowrap;
+    -ms-overflow-style: none; scrollbar-width: none;
+}
+.activity-grid::-webkit-scrollbar { display: none; }
+.card, .goal-card, .insight-card { background-color: var(--card-bg); border-radius: 8px; box-shadow: var(--shadow); padding: 20px; border: 1px solid var(--border-light); flex-shrink: 0; width: 150px; }
+.card { text-align: center; cursor: pointer; transition: transform 0.2s; }
+.card:hover { transform: translateY(-5px); }
+.card.active-tracking { border-color: var(--secondary-green); background-color: #e6ffec; position: relative; }
+.card.active-tracking::after { content: "Active"; position: absolute; bottom: 0; left: 0; right: 0; background-color: #dc3545; color: white; font-size: 10px; padding: 3px 0; border-radius: 0 0 8px 8px; font-weight: bold; }
+.card .icon { font-size: 24px; margin-bottom: 10px; color: var(--primary-blue); }
+.card .activity-name { font-weight: bold; display: block; margin-bottom: 10px; }
+.card .duration-display { font-size: 14px; color: var(--text-muted); display: block; margin-bottom: 10px; }
+.card .start-btn, .card .stop-btn { color: white; border: none; padding: 8px 15px; border-radius: 5px; width: 100%; cursor: pointer; }
+.card .start-btn { background-color: var(--primary-blue); }
+.card .stop-btn { background-color: #dc3545; display: none; }
+.add-card { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed #ccc; color: #ccc; height: 150px; box-shadow: none; }
+.add-card:hover { border-color: var(--primary-blue); color: var(--primary-blue); }
+.no-activity-banner { display: none; flex-direction: column; align-items: center; justify-content: center; background-color: #e9ecef; padding: 40px; border-radius: 8px; text-align: center; }
+.no-activity-banner .large-icon { font-size: 50px; color: #aaa; margin-bottom: 15px; }
+
+/* --- "Currently Active" Banner Styles --- */
+.currently-active-banner { display: none; background: linear-gradient(to bottom, var(--primary-blue), #4a90e2); color: white; padding: 30px 40px; border-radius: 8px; text-align: center; box-shadow: var(--shadow); margin-top: 30px; }
+.currently-active-banner .large-icon { font-size: 60px; margin-bottom: 15px; opacity: 0.8; }
+.currently-active-banner h3 { color: white; margin-bottom: 5px; }
+.currently-active-banner .active-time-display { font-size: 48px; font-weight: bold; margin: 10px 0; }
+.currently-active-banner .total-time-today-label { font-size: 14px; opacity: 0.9; margin-bottom: 20px; }
+.currently-active-banner .stop-activity-btn { background-color: #dc3545; color: white; border: none; padding: 12px 30px; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; }
+
+/* --- Goals View Specific Styles (Image provided) --- */
+.timeframe-selector { background-color: #e9ecef; border-radius: 20px; padding: 3px; display: inline-flex; margin-bottom: 30px; }
+.timeframe-btn { background-color: transparent; border: none; padding: 8px 20px; border-radius: 18px; cursor: pointer; font-size: 14px; transition: background-color 0.2s; }
+.timeframe-btn.active { background-color: var(--primary-blue); color: white; box-shadow: var(--shadow); }
+.goals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+
+/* Styles for the goals card design from the image */
+.goal-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow); 
+    padding: 20px; 
+    border: 1px solid var(--border-light); 
+    overflow: hidden;
+    height: 150px; /* Fixed height matching the image aesthetic */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.goal-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0; }
+.goal-name { font-weight: bold; margin-bottom: 0; }
+/* Style for the pencil icon button */
+.set-goal-btn { 
+    background: none; border: none; color: var(--text-muted); cursor: pointer; 
+    font-size: 14px; padding: 0; margin: 0; align-self: flex-start;
+}
+.set-goal-btn:hover { color: var(--primary-blue); }
+
+.goal-card-content { padding: 0; margin-bottom: 0; }
+
+.goal-time-logged {
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.no-goal-text { font-size: 14px; color: var(--text-muted); font-style: italic; margin-top: 5px; }
+
+/* Progress Bar and Percentage area */
+.progress-container {
+    margin-top: auto; /* Push progress area to the bottom of the card */
+}
+
+.goal-percentage { color: var(--text-muted); font-size: 14px; text-align: right; margin-bottom: 5px; }
+.progress-bar-container { background-color: var(--border-light); border-radius: 5px; height: 6px; overflow: hidden; }
+.progress-bar { height: 100%; background-color: var(--primary-blue); width: 0%; transition: width 0.5s ease-in-out; }
+
+/* --- Dashboard Specific Styles --- */
+.summary-card { background: linear-gradient(to right, var(--primary-blue), #4a90e2); color: white; padding: 30px; border-radius: 8px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.summary-card .total-time { font-size: 48px; font-weight: bold; margin: 0; }
+.summary-card .subtitle { color: rgba(255, 255, 255, 0.8); margin: 0; font-size: 14px; }
+.summary-card .chart-icon { font-size: 50px; opacity: 0.7; }
+.chart-placeholder { background-color: var(--card-bg); border: 1px solid var(--border-light); border-radius: 8px; height: 250px; margin-bottom: 40px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+.insight-card { padding: 20px; }
+.insight-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+.insight-name { font-weight: bold; display: block; margin-bottom: 5px; }
+.insight-time { font-size: 24px; font-weight: bold; color: var(--primary-blue); display: block; margin-bottom: 5px; }
+.insight-percentage { font-size: 14px; color: var(--text-muted); display: block; margin-bottom: 15px; }
+.insight-trend { font-size: 12px; color: var(--secondary-green); padding-top: 10px; border-top: 1px solid var(--border-light); }
+/* Dashboard grid */
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* Active nav highlight */
+.sidebar-nav a.active {
+    background-color: var(--background-light);
+    color: var(--primary-blue);
+}
+

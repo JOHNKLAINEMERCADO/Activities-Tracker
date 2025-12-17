@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Goals</title>
+    <link rel="stylesheet" href="../css/Global.css">
+    <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+</head>
+<body>
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="app-title">Activity Tracker</div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="Tracker.html" class="nav-item"><i class="fas fa-clock nav-icon"></i> Tracking</a></li>
+            <li><a href="Goals.html" class="nav-item active"><i class="fas fa-bullseye nav-icon"></i> Goals</a></li>
+            <li><a href="Dashboard.html" class="nav-item"><i class="fas fa-chart-line nav-icon"></i> Dashboard</a></li>
+        </ul>
+    </nav>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="app-container" id="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="menu-icon" id="burger-icon"><i class="fas fa-bars"></i></div>
+            <div class="app-title">Activity Tracker</div>
+        </header>
+
+        <!-- Main Content Area (Goals Specific) -->
+        <main class="main-content" id="goals-view">
+            <div class="goals-section">
+                <h2>Activity Goals</h2>
+                <p>Set and track your time goals</p>
+                <div class="timeframe-selector">
+                    <button class="timeframe-btn active" data-timeframe="daily">Daily</button>
+                    <button class="timeframe-btn" data-timeframe="weekly">Weekly</button>
+                    <button class="timeframe-btn" data-timeframe="monthly">Monthly</button>
+                </div>
+                <div class="goals-grid" id="goals-grid"></div>
+            </div>
+        </main>
+    </div>
+    <script src="../script/script.js"></script>
+</body>
+</html>
